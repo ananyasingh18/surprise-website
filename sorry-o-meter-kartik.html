@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Sorry-O-Meter — For Kartik 💖</title>
+<title>I'm Embarrassingly Sorry 💖</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --pink: #e8567a;
-    --pink-light: #f9d0da;
-    --pink-dark: #c03060;
+    --pink: #ff8faa;
+    --pink-light: rgba(255,255,255,0.3);
+    --pink-dark: #ffd0dc;
     --amber: #f0a500;
     --cream: #fff8f2;
-    --text: #2a1a20;
-    --text-muted: #9a7080;
-    --bg: #fff0f4;
+    --text: #f5dde3;
+    --text-muted: #d4a0b0;
+    --bg: #75162D;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,9 +37,9 @@
     position: fixed;
     inset: 0;
     background:
-      radial-gradient(ellipse at 20% 10%, #ffd6e070 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 80%, #ffecd260 0%, transparent 50%),
-      radial-gradient(ellipse at 60% 20%, #fce4ec50 0%, transparent 40%);
+      radial-gradient(ellipse at 20% 10%, #a02040 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, #8a1030 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 20%, #60102540 0%, transparent 40%);
     pointer-events: none;
     z-index: 0;
   }
@@ -55,7 +55,6 @@
     gap: 0;
   }
 
-  /* Floating hearts bg */
   .hearts-bg {
     position: fixed;
     inset: 0;
@@ -117,10 +116,9 @@
     font-weight: 300;
   }
 
-  /* Card */
   .card {
-    background: #fffcfd;
-    border: 1px solid #f5c8d4;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
     border-radius: 28px;
     padding: 2rem 1.75rem 2.25rem;
     width: 100%;
@@ -129,7 +127,7 @@
     align-items: center;
     gap: 1.25rem;
     animation: fadeUp 0.7s 0.2s ease both;
-    box-shadow: 0 4px 40px #e8567a18;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.35);
   }
 
   @keyframes fadeUp {
@@ -137,7 +135,6 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Arc meter */
   .meter-wrap {
     position: relative;
     width: 240px;
@@ -174,10 +171,9 @@
     margin-top: 4px;
   }
 
-  /* Reaction */
   .reaction {
     text-align: center;
-    min-height: 90px;
+    min-height: 110px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -201,13 +197,25 @@
     transition: opacity 0.2s;
   }
 
-  /* Big button */
+  #stage-link {
+    display: none;
+    color: rgba(255,200,215,0.9);
+    font-size: 13px;
+    text-decoration: underline;
+    margin-top: 2px;
+    transition: opacity 0.3s;
+  }
+
+  #stage-link:hover {
+    color: #fff;
+  }
+
   #bigbtn {
     width: 148px;
     height: 148px;
     border-radius: 50%;
-    border: 2px solid var(--pink-light);
-    background: linear-gradient(145deg, #fff0f4, #fde2ea);
+    border: 2px solid rgba(255,255,255,0.3);
+    background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.06));
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -246,20 +254,18 @@
   }
 
   .btn-heart { font-size: 2rem; }
-  .btn-label { font-size: 12px; font-weight: 500; color: var(--pink-dark); letter-spacing: 1px; text-transform: uppercase; }
-  .btn-sub { font-size: 10px; color: var(--text-muted); }
+  .btn-label { font-size: 12px; font-weight: 500; color: #ffd0dc; letter-spacing: 1px; text-transform: uppercase; }
+  .btn-sub { font-size: 10px; color: rgba(255,200,215,0.6); }
 
-  /* Click count */
   .click-count {
     font-size: 12px;
-    color: var(--text-muted);
+    color: rgba(255,200,215,0.6);
     font-weight: 300;
   }
 
-  /* Reset */
   #resetbtn {
     font-size: 11px;
-    color: var(--text-muted);
+    color: rgba(255,200,215,0.55);
     background: none;
     border: none;
     cursor: pointer;
@@ -271,7 +277,6 @@
   }
   #resetbtn.visible { opacity: 1; }
 
-  /* Confetti canvas */
   #confetti-canvas {
     position: fixed;
     inset: 0;
@@ -279,11 +284,10 @@
     z-index: 999;
   }
 
-  /* Footer */
   footer {
     margin-top: 2rem;
     font-size: 11px;
-    color: var(--text-muted);
+    color: rgba(255,200,215,0.6);
     text-align: center;
     font-weight: 300;
     animation: fadeUp 0.7s 0.5s ease both;
@@ -310,8 +314,8 @@
 <div class="wrapper">
   <header>
     <p class="kicker">a very official document</p>
-    <h1>The Sorry-O-Meter<br><em>for Kartik</em></h1>
-    <p>Press the button to reveal just how sorry she is.</p>
+    <h1>I'm Embarrassingly Sorry</h1>
+    <p>Press the button to reveal just how sorry I am.</p>
   </header>
 
   <div class="card">
@@ -325,7 +329,8 @@
 
     <div class="reaction">
       <div class="reaction-emoji" id="emoji">😬</div>
-      <div class="reaction-msg" id="msg">Go on, Kartik. Press it. I dare you.</div>
+      <div class="reaction-msg" id="msg">Go on, Kartik. Press it. It's a bunch of bad economics references but I tried to be funny istg.</div>
+      <a id="stage-link" href="#" target="_blank">🎵 pls click here</a>
     </div>
 
     <button id="bigbtn" class="pulsing" onclick="pressIt()">
@@ -342,18 +347,21 @@
 </div>
 
 <script>
+  const SPOTIFY = "https://open.spotify.com/track/09CtPGIpYB4BrO8qb1RGsF?si=238ee3bf04e14ddc";
+
   const stages = [
-    { min: 0,   max: 0,   emoji: "😬", msg: "Go on, Kartik. Press it. I dare you." },
-    { min: 1,   max: 8,   emoji: "🙈", msg: "Okay... the sorry is initialising." },
-    { min: 9,   max: 18,  emoji: "😅", msg: "She is slightly, technically, legally sorry." },
-    { min: 19,  max: 30,  emoji: "🥺", msg: "The sorry is real and growing, Kartik." },
-    { min: 31,  max: 45,  emoji: "😔", msg: "Genuinely. Deeply. Embarrassingly sorry." },
-    { min: 46,  max: 58,  emoji: "😭", msg: "Full meltdown incoming. This is A LOT of sorry." },
-    { min: 59,  max: 72,  emoji: "🫠", msg: "She would like to formally apologise to you, your family, and the universe." },
-    { min: 73,  max: 84,  emoji: "🪦", msg: "She has passed away from the shame of it all." },
-    { min: 85,  max: 94,  emoji: "🌋", msg: "CRITICAL SORRY LEVELS. Kartik, please evacuate the area immediately." },
-    { min: 95,  max: 99,  emoji: "⚠️", msg: "Maximum sorry approaching. Brace yourself." },
-    { min: 100, max: 100, emoji: "💥🎉💖", msg: "100%!! MAXIMUM SORRY ACHIEVED, KARTIK. She loves you ridiculously, stupidly much. You absolute menace. 💖" }
+    { min: 0,   max: 0,   emoji: "😬", msg: "Go on, Kartik. Press it. It's a bunch of bad economics references but I tried to be funny istg.", link: null },
+    { min: 1,   max: 8,   emoji: "🧚🏼", msg: "That was a massive negative externality. Very much my bad Kartik", link: null },
+    { min: 9,   max: 18,  emoji: "😅", msg: "No passing the liability here. The deficit is mine and I'm not hedging on that. I think I'm trying to say I own up to it", },
+    { min: 19,  max: 30,  emoji: "☹️", msg: "I've corrected the market inefficiency in my brain. Should be more rational going forward. (ATP this is just so cringe)" },
+    { min: 31,  max: 45,  emoji: "😔", msg: "Genuinely. Deeply. Embarrassingly sorry. Please gussa mat ho" },
+    { min: 46,  max: 52,  emoji: "😭", msg: "Just give me one stimulus package — one shot to reinvest and I promise the returns will be worth it.", link: { text: "pls click here", url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-ydngLYymkFpnyoQuKafpXtI_nzJvuJwcR5gaHnOoXg&s" } },
+    { min: 43,  max: 58,  emoji: "😭", msg: "Full meltdown incoming. This is A LOT of sorry.", link: { text: "This is me ytday", url: "https://cdn-useast1.kapwing.com/static/templates/crying-cat-meme-template-regular-096fc808.webp" } },
+    { min: 59,  max: 72,  emoji: "🫠", msg: "Okay I don't have anymore jokes", link: { text: "🎵Shoutout you", url: "https://open.spotify.com/track/2xFg6AyHkXFruGxRjy7Uzn?si=5f7b37d68b214378" } },
+    { min: 73,  max: 84,  emoji: "🪦", msg: "I won't be an idiot.", link: { text: "🎵 This'll cheer you up", url: "https://open.spotify.com/track/4MRbOixhmtJAkoKdmDKtJh?si=4b0ce1aa09864be4" } },
+    { min: 85,  max: 94,  emoji: "😚", msg: "You are allowed to stay mad but I'll just find more ways to apologise.", link: { text: "This a coupon for 30 bags of supplies of -> ", url: "https://bikano.bikanervala.com/products/natkhat-nimbu?variant=40959073321095" } },
+    { min: 95,  max: 99,  emoji: "🫂", msg: "SO forgive me or Brace yourself." },
+    { min: 100, max: 100, emoji: "🥀", msg: "Kartik, I know it's not enough, but I geniunely can't put into words but, pls find it in you to maaf karo me plsplsplsplsplspls", link: { text: "🎵 Sorry :(", url: 'https://open.spotify.com/track/09CtPGIpYB4BrO8qb1RGsF?si=1d997abe574847ac' } }
   ];
 
   let clicks = 0, pct = 0, confettiActive = false;
@@ -386,6 +394,15 @@
 
     document.getElementById('msg').textContent = stage.msg;
 
+    const linkEl = document.getElementById('stage-link');
+    if (stage.link) {
+      linkEl.href = stage.link.url;
+      linkEl.textContent = stage.link.text;
+      linkEl.style.display = 'inline';
+    } else {
+      linkEl.style.display = 'none';
+    }
+
     drawArc(pct);
 
     if (pct >= 100 && !confettiActive) {
@@ -402,6 +419,7 @@
     document.getElementById('clickcount').textContent = '0 presses';
     document.getElementById('emoji').textContent = '😬';
     document.getElementById('msg').textContent = 'Go on, Kartik. Press it. I dare you.';
+    document.getElementById('stage-link').style.display = 'none';
     document.getElementById('bigbtn').classList.remove('done');
     document.getElementById('bigbtn').classList.add('pulsing');
     document.getElementById('resetbtn').classList.remove('visible');
@@ -420,7 +438,7 @@
 
     ctx.beginPath();
     ctx.arc(cx, cy, r, start, start + full);
-    ctx.strokeStyle = '#f5c8d430';
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
     ctx.lineWidth = 16;
     ctx.lineCap = 'round';
     ctx.stroke();
@@ -442,7 +460,6 @@
 
   drawArc(0);
 
-  /* Floating hearts */
   const hb = document.getElementById('heartsBg');
   for (let i = 0; i < 18; i++) {
     const h = document.createElement('div');
@@ -455,7 +472,6 @@
     hb.appendChild(h);
   }
 
-  /* Confetti */
   const cCanvas = document.getElementById('confetti-canvas');
   const cCtx = cCanvas.getContext('2d');
   let particles = [], animFrame;
